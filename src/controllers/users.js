@@ -116,7 +116,7 @@ const buildUsersPage = async (req, res) => {
   try {
     const users = await getAllUsers();
 
-    res.render("account/users", {
+    res.render("users", {
       title: "Registered Users",
       users,
     });

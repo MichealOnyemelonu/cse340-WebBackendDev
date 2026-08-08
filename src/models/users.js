@@ -68,16 +68,18 @@ const authenticateUser = async (email, password) => {
 
 async function getAllUsers() {
   const sql = `
-    SELECT user_id,
-           user_firstname,
-           user_lastname,
-           user_email,
-           user_role
-    FROM users
-    ORDER BY user_lastname, user_firstname
+    SELECT u.user_id,
+           u.name,
+           u.email,
+           r.role_name
+           
+    FROM users u
+    JOIN roles r 
+    ON u.role_id = r.role_id
+    ORDER BY u.name
   `;
 
-  const result = await pool.query(sql);
+  const result = await db.query(sql);
   return result.rows;
 }
 

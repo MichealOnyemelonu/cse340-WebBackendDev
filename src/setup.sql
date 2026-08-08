@@ -206,3 +206,36 @@ UPDATE users SET role_id = (SELECT role_id FROM roles WHERE role_name = 'admin')
 -- Verify the update by listing all users and their roles
 SELECT users.user_id, users.email, roles.role_name FROM users JOIN roles ON users.role_id = roles.role_id;
 
+
+-- verifying admin is created in the database table
+-- ===============================
+SELECT
+    u.user_id,
+    u.name,
+    u.email,
+    r.role_name
+FROM users u
+JOIN roles r
+    ON u.role_id = r.role_id;
+
+UPDATE users
+SET role_id =
+(
+  SELECT role_id
+  FROM roles
+  WHERE role_name = 'admin'
+)
+WHERE email = 'admin@example.com';
+
+
+-- Run that query and then verify:
+
+
+SELECT
+    u.email,
+    r.role_name
+FROM users u
+JOIN roles r
+    ON u.role_id = r.role_id
+WHERE u.email = 'admin@example.com';
+

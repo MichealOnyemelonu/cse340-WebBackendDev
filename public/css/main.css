@@ -274,3 +274,20 @@ footer a {
         animation: none !important;
     }
 }
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.users-table th,
+.users-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+
+.users-table th {
+    background-color: #f4f4f4;
+}

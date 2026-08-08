@@ -1,6 +1,8 @@
+<%- include('partials/header') %>
+
 <h1><%= title %></h1>
 
-<table>
+<table class="users-table">
     <thead>
         <tr>
             <th>Name</th>
@@ -9,22 +11,17 @@
         </tr>
     </thead>
 
-    <tbody>
-        <% users.forEach(user => { %>
-            <tr>
-                <td>
-                    <%= user.user_firstname %>
-                    <%= user.user_lastname %>
-                </td>
+<tbody>
+    <% users.forEach(user => { %>
+        <tr>
+            <td><%= user.name %></td>
 
-                <td>
-                    <%= user.user_email %>
-                </td>
+            <td><%= user.email %></td>
 
-                <td>
-                    <%= user.user_role %>
-                </td>
-            </tr>
-        <% }) %>
-    </tbody>
+            <td><%= user.role_name %></td>
+        </tr>
+    <% }) %>
+</tbody>
 </table>
+
+<%- include('partials/footer') %>
