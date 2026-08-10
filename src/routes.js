@@ -34,19 +34,19 @@ router.get('/organization/:id', showOrganizationDetailsPage);
 router.get('/test-error', testErrorPage);
 
 // Route for new organization page
-router.get('/new-organization', showNewOrganizationForm);
+router.get('/new-organization', requireLogin, requireRole("admin"), showNewOrganizationForm);
 
 // Route to handle new organization form submission
-router.post('/new-organization', organizationValidation, processNewOrganizationForm);
+router.post('/new-organization', requireLogin, requireRole("admin"), organizationValidation, processNewOrganizationForm);
 
 // Route to display the edit organization form
-router.get('/edit-organization/:id', showEditOrganizationForm);
+router.get('/edit-organization/:id', requireLogin, requireRole("admin"), showEditOrganizationForm);
 
 // Route to handle the edit organization form submission
 router.post('/edit-organization/:id', processEditOrganizationForm);
 
 // Route to handle the edit organization form submission
-router.post('/edit-organization/:id', organizationValidation, processEditOrganizationForm);
+router.post('/edit-organization/:id', requireLogin, requireRole("admin"), organizationValidation, processEditOrganizationForm);
 
 // Route for new project page
 router.get('/new-project', showNewProjectForm);
