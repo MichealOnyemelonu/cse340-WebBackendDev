@@ -4,8 +4,8 @@
     <h1><%= title %></h1>
 
     <h2>Dashboard</h2>
-    <p>Name: <%= name %></p>
-    <p>Username: <%= email %></p>
+    <p>Email: <%= user.email %></p>
+    <p>Role: <%= user.role_name %></p>
 
 
 
@@ -15,6 +15,38 @@
     </p>
     <p>Role: <%= user.user_role %></p>
 <% } %>
+
+<h3>My Volunteer Projects</h3>
+
+<% if (!volunteerProjects || volunteerProjects.length === 0) { %>
+
+    <p>You have not volunteered for any projects yet.</p>
+
+<% } else { %>
+
+    <ul>
+        <% volunteerProjects.forEach(project => { %>
+
+            <li>
+                <strong><%= project.title %></strong>
+                (<%= project.location %>)
+
+            <form
+            action="/project/<%= project.project_id %>/unvolunteer" method="post" style="display:inline;">
+                
+                    <button type="submit">
+                        Remove
+                    </button>
+                </form>
+            </li>
+
+        <% }) %>
+
+    </ul>
+
+<% } %>
+
+    
     
 
 </main>

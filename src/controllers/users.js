@@ -1,5 +1,6 @@
 import bcrypt from 'bcrypt';
 import { createUser, authenticateUser, getAllUsers } from '../models/users.js';
+import {  getVolunteerProjects } from '../models/projects.js';
 
 const showUserRegistrationForm = (req, res) => {
     res.render('register', { title: 'Register' });
@@ -75,13 +76,27 @@ const requireLogin = (req, res, next) => {
 
 
 
-const showDashboard = (req, res) => {
-    const user = req.session.user;
-    res.render('dashboard', { 
-        title: 'Dashboard',
-        name: user.name,
-        email: user.email
-    });
+const showDashboard = async (req, res) => {
+    try {
+        const volunteerProjects = await getVolunteerProjects(
+            req.session.user.user_id
+        );
+
+        res.render("dashboard", {
+            title: "Dashboard",
+            user: req.session.user,
+            volunteerProjects
+        });
+    } catch (error) {
+        console.error(error);
+
+        req.flash(
+            "error",
+            "Unable to load volunteer projects."
+        );
+
+        res.redirect("/");
+    }
 };
 
 /**
@@ -126,6 +141,8 @@ const buildUsersPage = async (req, res) => {
     res.redirect("/dashboard");
   }
 };
+
+
 
 
 export { 

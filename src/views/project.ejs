@@ -46,6 +46,25 @@
     <% if (user && user.role_name === 'admin') { %>
         <a href="/edit-project/<%= project.project_id %>">Edit Project</a>
     <% } %>
+
+    <% if (user) { %> 
+        <% if (volunteering) { %> 
+            <p>You are volunteering for this project.</p> 
+            
+            <form action="/project/<%= project.project_id %>/unvolunteer" method="post"> 
+                <button type="submit"> 
+                    Remove Volunteer Signup 
+                </button> 
+            </form> 
+        <% } else { %> 
+            
+            <form action="/project/<%= project.project_id %>/volunteer" method="post"> 
+                <button type="submit"> 
+                    Volunteer For This Project 
+                </button> 
+            </form> 
+            <% } %> 
+        <% } %>
     
 </main>
 

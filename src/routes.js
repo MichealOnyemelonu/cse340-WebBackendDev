@@ -4,7 +4,7 @@ import { showHomePage } from './controllers/index.js';
 import { showOrganizationsPage } from './controllers/organizations.js';
 
 import { showProjectsPage, showProjectDetailsPage, showNewProjectForm, processNewProjectForm, projectValidation, 
-    showEditProjectForm, processEditProjectForm } from './controllers/projects.js';
+    showEditProjectForm, processEditProjectForm, volunteerForProject, removeVolunteerFromProject } from './controllers/projects.js';
 import { showCategoriesPage, showCategoryDetailsPage,  } from './controllers/categories.js';
 import { testErrorPage } from './controllers/errors.js';
 import { showOrganizationDetailsPage, showNewOrganizationForm, 
@@ -102,5 +102,9 @@ router.get(
   requireRole("admin"),
   buildUsersPage
 );
+
+router.post("/project/:id/volunteer", requireLogin, volunteerForProject );
+
+router.post("/project/:id/unvolunteer", requireLogin, removeVolunteerFromProject );
 
 export default router;
